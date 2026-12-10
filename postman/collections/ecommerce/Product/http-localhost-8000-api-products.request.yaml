@@ -1,0 +1,26 @@
+$kind: http-request
+name: http://localhost:8000/api/products
+url: http://localhost:8000/api/products
+method: GET
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: iPhone 18
+      disabled: false
+    - type: text
+      key: price
+      value: "20000"
+      disabled: false
+    - type: text
+      key: category_id
+      value: "1"
+      disabled: false
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 1000
