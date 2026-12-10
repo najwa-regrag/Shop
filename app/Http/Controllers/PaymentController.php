@@ -25,6 +25,11 @@ class PaymentController extends Controller
     // 2. Traiter le paiement
    public function pay(Request $request, Order $order)
 {
+    // 1. La commande doit appartenir à l'utilisateur connecté
+    if ($order->user_id !== Auth::id()) {
+        abort(403);
+    }
+    
     Stripe::setApiKey(env('STRIPE_SECRET'));
 
     try {
